@@ -1,0 +1,292 @@
+# Entangle Engine - Development Configuration
+# This file contains development-specific overrides
+
+# Inherit from default configuration
+extends: "default.yaml"
+
+# Environment Settings
+environment:
+  mode: "development"
+  debug: true
+  log_level: "DEBUG"
+  hot_reload: true
+
+# Database Configuration (Development)
+database:
+  type: "sqlite"
+  name: "entangle_engine_dev.db"
+  echo: true  # Show SQL queries in development
+  connection_timeout: 10
+
+# Quantum Computing Configuration (Development)
+quantum:
+  default_backend: "qasm_simulator"
+  shots: 512  # Reduced shots for faster development
+  max_experiments: 3
+  circuit_depth_limit: 50
+  qubit_limit: 12
+  optimization_level: 0  # No optimization for faster compilation
+  
+  # Development-specific simulators
+  simulators:
+    - "qasm_simulator"
+    - "statevector_simulator"
+    - "unitary_simulator"
+  
+  # Noise simulation for testing
+  noise_simulation:
+    enabled: true
+    error_rates:
+      single_qubit: 0.001
+      two_qubit: 0.01
+      readout: 0.02
+
+# Classical Computing Configuration (Development)
+classical:
+  monte_carlo:
+    default_samples: 1000  # Reduced for faster development
+    max_samples: 50000
+    random_seed: 42
+  
+  optimization:
+    algorithm: "SLSQP"
+    max_iterations: 100  # Reduced for development
+    tolerance: 1e-4
+
+# Financial Data Configuration (Development)
+financial:
+  data_sources:
+    - "mock_data"  # Use mock data in development
+    - "yahoo_finance"
+  
+  risk_metrics:
+    confidence_levels: [0.95, 0.99]  # Reduced set for development
+    time_horizons: [1, 5, 10]
+  
+  portfolio:
+    max_assets: 20  # Smaller portfolios for development
+    min_weight: 0.0
+    max_weight: 1.0
+
+# Experiment Configuration (Development)
+experiments:
+  results_directory: "./results/dev_experiments"
+  figures_directory: "./results/dev_figures"
+  logs_directory: "./results/dev_logs"
+  reports_directory: "./results/dev_reports"
+  
+  parallel_execution: false  # Easier debugging with sequential execution
+  max_workers: 2
+  timeout: 600  # 10 minutes
+  
+  # Development-specific settings
+  quick_mode: true
+  sample_data_only: true
+  skip_long_running_tests: true
+
+# API Configuration (Development)
+api:
+  host: "localhost"
+  port: 8001  # Different port to avoid conflicts
+  debug: true
+  reload: true
+  cors_origins: ["http://localhost:3000", "http://127.0.0.1:3000"]
+  max_request_size: "50MB"  # Larger for development uploads
+
+# Security Configuration (Development)
+security:
+  secret_key: "development-secret-key-not-for-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 480  # 8 hours for development convenience
+  
+  # Relaxed security for development
+  require_https: false
+  csrf_protection: false
+
+# Logging Configuration (Development)
+logging:
+  version: 1
+  disable_existing_loggers: false
+  formatters:
+    default:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    development:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s"
+      datefmt: "%H:%M:%S"
+  
+  handlers:
+    console:
+      class: "logging.StreamHandler"
+      level: "DEBUG"
+      formatter: "development"
+      stream: "ext://sys.stdout"
+    
+    file:
+      class: "logging.handlers.RotatingFileHandler"
+      level: "DEBUG"
+      formatter: "development"
+      filename: "./logs/entangle_engine_dev.log"
+      maxBytes: 5242880  # 5MB
+      backupCount: 3
+  
+  loggers:
+    entangle_engine:
+      level: "DEBUG"
+      handlers: ["console", "file"]
+      propagate: false
+    
+    qiskit:
+      level: "INFO"  # More verbose in development
+      handlers: ["console", "file"]
+      propagate: false
+    
+    matplotlib:
+      level: "WARNING"
+      handlers: ["file"]
+      propagate: false
+
+# Performance Configuration (Development)
+performance:
+  cache:
+    enabled: false  # Disable cache for development to see fresh data
+    backend: "memory"
+    default_timeout: 60
+    max_entries: 100
+  
+  optimization:
+    use_numba: false  # Disable for easier debugging
+    parallel_processing: false
+    memory_limit: "2GB"
+
+# Monitoring and Metrics (Development)
+monitoring:
+  enabled: true
+  metrics_collection: true
+  health_check_interval: 10  # seconds - more frequent in development
+  
+  # Development-specific monitoring
+  profiling:
+    enabled: true
+    profile_quantum_circuits: true
+    profile_classical_algorithms: true
+  
+  alerts:
+    email_notifications: false
+    slack_notifications: false
+
+# Development Tools
+development:
+  jupyter:
+    enabled: true
+    port: 8889  # Different port for development
+    token: "dev-jupyter-token"
+    allow_root: true
+  
+  testing:
+    parallel_tests: false  # Sequential for easier debugging
+    coverage_threshold: 70  # Lower threshold for development
+    test_data_size: "small"  # Use small datasets
+    mock_external_services: true
+  
+  # Development utilities
+  auto_reload: true
+  profiler: true
+  debugger: true
+  interactive_mode: true
+
+# Feature Flags (Development)
+features:
+  quantum_computing: true
+  classical_fallback: true
+  real_time_data: false  # Use cached/mock data
+  advanced_analytics: true
+  api_endpoints: true
+  web_interface: true  # Enable for development testing
+  
+  # Development-specific features
+  debug_endpoints: true
+  test_data_generation: true
+  experiment_playground: true
+
+# External Services (Development)
+external_services:
+  alpha_vantage:
+    api_key: "demo"  # Use demo key
+    base_url: "https://www.alphavantage.co/query"
+    rate_limit: 5
+    mock_responses: true  # Use mock responses
+  
+  yahoo_finance:
+    enabled: true
+    timeout: 10  # Shorter timeout
+    cache_duration: 300  # 5 minutes
+  
+  ibm_quantum:
+    token: "development-token"
+    hub: "ibm-q"
+    group: "open"
+    project: "main"
+    use_simulator_only: true  # Don't use real quantum hardware in dev
+
+# Data Storage Configuration (Development)
+data:
+  raw_data_path: "./data/dev_raw"
+  processed_data_path: "./data/dev_processed"
+  external_data_path: "./data/dev_external"
+  interim_data_path: "./data/dev_interim"
+  
+  file_formats:
+    default: "csv"  # Use CSV for easier inspection in development
+    supported: ["csv", "json", "pickle"]
+  
+  retention:
+    raw_data_days: 7  # Short retention in development
+    processed_data_days: 3
+    cache_data_days: 1
+  
+  # Development data settings
+  auto_generate_sample_data: true
+  sample_data_size: 100  # Small datasets
+  use_cached_data: true
+
+# Testing Configuration
+testing:
+  unit_tests:
+    enabled: true
+    coverage_threshold: 70
+  
+  integration_tests:
+    enabled: true
+    use_test_database: true
+    mock_external_apis: true
+  
+  quantum_tests:
+    use_simulators_only: true
+    max_test_qubits: 5
+    reduced_shots: 100
+  
+  performance_tests:
+    enabled: false  # Skip performance tests in development
+    reduced_iterations: true
+
+# Mock Data Configuration
+mock_data:
+  stocks:
+    count: 50
+    price_range: [10, 1000]
+    volatility_range: [0.1, 0.5]
+  
+  market_indices:
+    count: 10
+    correlation_strength: 0.3
+  
+  portfolios:
+    max_assets: 10
+    random_weights: true
+
+# Development Shortcuts
+shortcuts:
+  skip_data_validation: true
+  use_sample_experiments: true
+  enable_debug_routes: true
+  auto_create_test_data: true

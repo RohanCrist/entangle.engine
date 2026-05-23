@@ -1,0 +1,323 @@
+# Basic VaR Experiment Configuration
+# Configuration for Value-at-Risk calculation experiments comparing quantum and classical methods
+
+experiment:
+  name: "Basic VaR Calculation Experiment"
+  description: "Compare quantum and classical methods for calculating portfolio Value-at-Risk"
+  version: "1.0.0"
+  author: "Quantum Finance Team"
+  date: "2025-10-12"
+
+# Experiment Metadata
+metadata:
+  experiment_id: "var_exp_001"
+  category: "risk_management"
+  tags: ["var", "risk", "monte_carlo", "quantum"]
+  priority: "high"
+  expected_duration: "2-4 hours"
+
+# Portfolio Configuration
+portfolio:
+  # Asset configuration
+  assets:
+    count: 10
+    symbols: ["AAPL", "GOOGL", "MSFT", "AMZN", "TSLA", "META", "NVDA", "JPM", "JNJ", "PG"]
+    weights: "equal"  # or "market_cap", "custom", [0.1, 0.1, ...]
+    
+  # Portfolio parameters
+  initial_value: 1000000  # $1M portfolio
+  currency: "USD"
+  rebalancing: "monthly"
+
+# Market Data Configuration
+market_data:
+  # Data source
+  source: "yahoo_finance"
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  frequency: "daily"
+  
+  # Data processing
+  returns_type: "log_returns"  # or "simple_returns"
+  outlier_handling: "winsorize"
+  missing_data: "forward_fill"
+  
+  # Market regimes to test
+  market_regimes:
+    - name: "normal"
+      description: "Normal market conditions"
+      period: "2021-01-01 to 2021-12-31"
+    
+    - name: "volatile"
+      description: "High volatility period"
+      period: "2020-03-01 to 2020-06-30"  # COVID crash
+      
+    - name: "bull_market"
+      description: "Bull market conditions"
+      period: "2023-01-01 to 2023-12-31"
+
+# VaR Calculation Parameters
+var_parameters:
+  # Confidence levels to test
+  confidence_levels: [0.90, 0.95, 0.99, 0.995]
+  
+  # Time horizons
+  time_horizons: [1, 5, 10, 22]  # days (1 day, 1 week, 2 weeks, 1 month)
+  
+  # VaR methods to compare
+  methods:
+    - "parametric"
+    - "historical_simulation" 
+    - "monte_carlo_classical"
+    - "monte_carlo_quantum"
+  
+  # Monte Carlo parameters
+  monte_carlo:
+    classical_samples: [1000, 5000, 10000, 50000, 100000]
+    quantum_samples: [100, 500, 1000, 5000, 10000]  # Fewer due to quantum overhead
+    random_seed: 42
+    antithetic_variates: true
+
+# Quantum Configuration
+quantum:
+  # Backend selection
+  backend: "qasm_simulator"  # Start with simulator
+  fallback_backend: "qasm_simulator"
+  
+  # Quantum algorithm parameters
+  algorithm: "quantum_monte_carlo"
+  shots: 8192
+  optimization_level: 2
+  
+  # Quantum-specific settings
+  amplitude_estimation:
+    precision_bits: 4
+    confidence_level: 0.95
+    max_iterations: 100
+  
+  # Error mitigation
+  error_mitigation:
+    enabled: true
+    method: "zne"  # Zero Noise Extrapolation
+    noise_factors: [1, 3, 5]
+
+# Classical Baseline Configuration
+classical:
+  # Monte Carlo settings
+  monte_carlo:
+    engine: "numpy"  # or "numba" for speed
+    parallel: true
+    n_jobs: -1
+  
+  # Optimization settings
+  optimization:
+    method: "L-BFGS-B"
+    max_iterations: 1000
+    tolerance: 1e-6
+  
+  # Statistical methods
+  distribution_fitting:
+    method: "mle"  # Maximum Likelihood Estimation
+    distributions: ["normal", "t", "skewed_t"]
+
+# Experiment Design
+experimental_design:
+  # Test matrix
+  test_matrix:
+    confidence_levels: [0.95, 0.99]  # Primary focus
+    time_horizons: [1, 10]           # 1-day and 10-day VaR
+    market_regimes: ["normal", "volatile"]
+    sample_sizes: [1000, 10000, 50000]  # For Monte Carlo methods
+  
+  # Validation approach
+  validation:
+    method: "backtesting"
+    test_period: "2024-01-01 to 2024-12-31"
+    rolling_window: 252  # 1 year
+    update_frequency: "weekly"
+  
+  # Statistical testing
+  statistical_tests:
+    - "kupiec_test"      # Unconditional coverage test
+    - "christoffersen_test"  # Conditional coverage test
+    - "berkowitz_test"   # Magnitude test
+  
+  # Performance metrics
+  metrics:
+    accuracy:
+      - "hit_rate"
+      - "average_loss"
+      - "maximum_loss"
+    
+    efficiency:
+      - "execution_time"
+      - "memory_usage"
+      - "convergence_rate"
+    
+    robustness:
+      - "stability_across_regimes"
+      - "parameter_sensitivity"
+      - "outlier_impact"
+
+# Data Output Configuration
+output:
+  # Results storage
+  results_directory: "results/experiments/var_basic"
+  save_intermediate: true
+  compression: "gzip"
+  
+  # File formats
+  formats:
+    data: "parquet"
+    plots: "png"
+    reports: "html"
+  
+  # Artifacts to save
+  artifacts:
+    - "var_estimates"
+    - "backtesting_results"
+    - "performance_metrics"
+    - "convergence_plots"
+    - "comparison_tables"
+    - "statistical_tests"
+
+# Visualization Configuration
+visualization:
+  # Plot types
+  plots:
+    - "var_comparison_bar"
+    - "convergence_curves"
+    - "backtesting_timeline"
+    - "hit_rate_heatmap"
+    - "performance_radar"
+    - "distribution_comparison"
+  
+  # Styling
+  style:
+    theme: "professional"
+    color_palette: "quantum_finance"
+    figure_size: [12, 8]
+    dpi: 300
+    
+  # Interactive plots
+  interactive:
+    enabled: true
+    backend: "plotly"
+    save_html: true
+
+# Reporting Configuration
+reporting:
+  # Report generation
+  generate_report: true
+  report_format: "html"
+  include_code: false
+  
+  # Report sections
+  sections:
+    - "executive_summary"
+    - "methodology"
+    - "results"
+    - "statistical_validation"
+    - "performance_analysis"
+    - "conclusions"
+    - "appendix"
+  
+  # Templates
+  template: "standard_experiment_report"
+  logo: "entangle_engine_logo.png"
+
+# Execution Configuration
+execution:
+  # Parallel processing
+  parallel_execution: true
+  max_workers: 4
+  chunk_size: "auto"
+  
+  # Resource limits
+  max_memory: "8GB"
+  max_execution_time: "4 hours"
+  
+  # Progress tracking
+  progress_bar: true
+  log_frequency: "every_10_percent"
+  checkpointing: true
+  
+  # Error handling
+  continue_on_error: false
+  retry_failed: true
+  max_retries: 3
+
+# Quality Assurance
+quality_assurance:
+  # Data validation
+  data_checks:
+    - "missing_values"
+    - "outliers"
+    - "date_continuity"
+    - "return_reasonableness"
+  
+  # Result validation
+  result_checks:
+    - "var_monotonicity"  # VaR should increase with confidence level
+    - "var_scaling"       # VaR should scale with time horizon
+    - "backtesting_validity"
+  
+  # Reproducibility
+  reproducibility:
+    set_seeds: true
+    version_control: true
+    environment_capture: true
+
+# Notifications
+notifications:
+  # Completion notifications
+  on_completion:
+    enabled: true
+    methods: ["email", "slack"]
+    recipients: ["quantum_team@company.com"]
+  
+  # Progress notifications
+  on_progress:
+    enabled: false
+    frequency: "hourly"
+  
+  # Error notifications
+  on_error:
+    enabled: true
+    immediate: true
+    include_logs: true
+
+# Integration
+integration:
+  # External systems
+  database:
+    save_to_db: true
+    connection: "default"
+    tables: ["experiment_results", "var_estimates"]
+  
+  # APIs
+  api_endpoints:
+    enabled: true
+    webhook_url: "https://api.company.com/experiments/callback"
+  
+  # Version control
+  git:
+    track_changes: true
+    auto_commit: false
+    tag_on_completion: true
+
+# Debug and Development
+debug:
+  # Debug mode
+  enabled: false
+  verbose_logging: true
+  save_intermediate_steps: true
+  
+  # Testing
+  dry_run: false
+  sample_data_only: false
+  skip_long_calculations: false
+  
+  # Profiling
+  profile_execution: false
+  memory_profiling: false

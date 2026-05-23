@@ -1,0 +1,29 @@
+# This file ensures the processed data directory is tracked by Git
+# even when it's empty.
+
+# Processed data directory
+# This directory contains data that has been cleaned, transformed, and prepared
+# for analysis and modeling.
+
+# Directory structure and file types:
+# - cleaned_stock_data.parquet: Cleaned and normalized stock price data
+# - portfolio_weights.csv: Calculated portfolio weights from optimization
+# - risk_metrics.parquet: Calculated risk metrics (VaR, CVaR, etc.)
+# - correlation_matrices.h5: Asset correlation matrices for different time periods
+# - returns_data.parquet: Calculated returns (log returns, simple returns)
+# - feature_engineered_data.parquet: Data with additional technical indicators
+# - benchmark_data.parquet: Processed benchmark data for comparisons
+# - experiment_results.parquet: Results from quantum vs classical experiments
+
+# Processing pipeline:
+# Raw data -> Data validation -> Cleaning -> Feature engineering -> Processed data
+
+# File naming convention:
+# <data_type>_<time_period>_<version>.ext
+# Examples:
+# - stock_prices_2024_v1.parquet
+# - portfolio_weights_monthly_v2.csv
+# - risk_metrics_daily_latest.parquet
+
+# Note: Processed data should be versioned and documented
+# Consider using data catalogs for large-scale data management

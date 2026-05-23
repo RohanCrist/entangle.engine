@@ -1,0 +1,227 @@
+# Entangle Engine - Default Configuration
+# This file contains all default settings for the quantum finance engine
+
+# Application Information
+app:
+  name: "Entangle Engine"
+  version: "1.0.0"
+  description: "Quantum-Enhanced Financial Risk Analysis Engine"
+  author: "Quantum Finance Team"
+  license: "MIT"
+
+# Environment Settings
+environment:
+  mode: "development"
+  debug: true
+  log_level: "INFO"
+  timezone: "UTC"
+
+# Database Configuration
+database:
+  type: "sqlite"
+  host: "localhost"
+  port: 5432
+  name: "entangle_engine"
+  username: "admin"
+  password: "secure_password"
+  connection_timeout: 30
+  pool_size: 10
+  echo: false
+
+# Quantum Computing Configuration
+quantum:
+  default_backend: "qasm_simulator"
+  shots: 1024
+  max_experiments: 5
+  circuit_depth_limit: 100
+  qubit_limit: 20
+  optimization_level: 1
+  resilience_level: 1
+  
+# Classical Computing Configuration
+classical:
+  monte_carlo:
+    default_samples: 10000
+    max_samples: 1000000
+    random_seed: 42
+  
+  optimization:
+    algorithm: "SLSQP"
+    max_iterations: 1000
+    tolerance: 1e-6
+    
+# Financial Data Configuration
+financial:
+  data_sources:
+    - "yahoo_finance"
+    - "alpha_vantage"
+    - "quandl"
+  
+  risk_metrics:
+    confidence_levels: [0.95, 0.99, 0.999]
+    time_horizons: [1, 5, 10, 22]  # days
+    
+  portfolio:
+    max_assets: 100
+    min_weight: 0.0
+    max_weight: 1.0
+    rebalancing_frequency: "monthly"
+
+# Experiment Configuration
+experiments:
+  results_directory: "./results/experiments"
+  figures_directory: "./results/figures"
+  logs_directory: "./results/logs"
+  reports_directory: "./results/reports"
+  
+  parallel_execution: true
+  max_workers: 4
+  timeout: 3600  # seconds
+  
+  benchmarking:
+    statistical_significance: 0.05
+    confidence_interval: 0.95
+    bootstrap_samples: 1000
+
+# API Configuration
+api:
+  host: "localhost"
+  port: 8000
+  debug: true
+  reload: true
+  cors_origins: ["*"]
+  max_request_size: "10MB"
+  rate_limiting:
+    enabled: false
+    requests_per_minute: 100
+
+# Security Configuration
+security:
+  secret_key: "your-secret-key-here"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+  encryption:
+    algorithm: "AES-256-GCM"
+    key_derivation: "PBKDF2"
+
+# Logging Configuration
+logging:
+  version: 1
+  disable_existing_loggers: false
+  formatters:
+    default:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    detailed:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s"
+  
+  handlers:
+    console:
+      class: "logging.StreamHandler"
+      level: "INFO"
+      formatter: "default"
+      stream: "ext://sys.stdout"
+    
+    file:
+      class: "logging.handlers.RotatingFileHandler"
+      level: "DEBUG"
+      formatter: "detailed"
+      filename: "./logs/entangle_engine.log"
+      maxBytes: 10485760  # 10MB
+      backupCount: 5
+  
+  loggers:
+    entangle_engine:
+      level: "DEBUG"
+      handlers: ["console", "file"]
+      propagate: false
+    
+    qiskit:
+      level: "WARNING"
+      handlers: ["file"]
+      propagate: false
+
+# Performance Configuration
+performance:
+  cache:
+    enabled: true
+    backend: "memory"
+    default_timeout: 300
+    max_entries: 1000
+  
+  optimization:
+    use_numba: true
+    parallel_processing: true
+    memory_limit: "4GB"
+
+# Monitoring and Metrics
+monitoring:
+  enabled: true
+  metrics_collection: true
+  health_check_interval: 60  # seconds
+  
+  alerts:
+    email_notifications: false
+    slack_notifications: false
+    webhook_url: null
+
+# Development Tools
+development:
+  jupyter:
+    enabled: true
+    port: 8888
+    token: "development-token"
+  
+  testing:
+    parallel_tests: true
+    coverage_threshold: 80
+    test_data_size: "small"
+
+# Feature Flags
+features:
+  quantum_computing: true
+  classical_fallback: true
+  real_time_data: false
+  advanced_analytics: true
+  api_endpoints: true
+  web_interface: false
+
+# External Services
+external_services:
+  alpha_vantage:
+    api_key: "your-alpha-vantage-key"
+    base_url: "https://www.alphavantage.co/query"
+    rate_limit: 5  # requests per minute
+  
+  yahoo_finance:
+    enabled: true
+    timeout: 30
+  
+  ibm_quantum:
+    token: "your-ibm-quantum-token"
+    hub: "ibm-q"
+    group: "open"
+    project: "main"
+
+# Data Storage Configuration
+data:
+  raw_data_path: "./data/raw"
+  processed_data_path: "./data/processed"
+  external_data_path: "./data/external"
+  interim_data_path: "./data/interim"
+  
+  file_formats:
+    default: "parquet"
+    supported: ["csv", "parquet", "hdf5", "pickle"]
+  
+  retention:
+    raw_data_days: 365
+    processed_data_days: 90
+    cache_data_days: 7
+
+# Backup Configuration
+backup:
+  enabled: false
+  schedule: "daily"
+  retention_days: 30
+  storage_location: "./backups"
+  compression: true

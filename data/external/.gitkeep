@@ -1,0 +1,61 @@
+# This file ensures the external data directory is tracked by Git
+# even when it's empty.
+
+# External data directory
+# This directory contains data from external sources that supplement
+# the main analysis but are not core to the quantum finance engine.
+
+# Directory structure and file types:
+# - reference_data/: Static reference data
+#   - sector_classifications.csv: GICS sector classifications for stocks
+#   - country_codes.csv: ISO country codes for international assets
+#   - currency_codes.csv: ISO 4217 currency codes
+#   - holiday_calendars.csv: Trading holiday calendars by exchange
+#   - benchmark_definitions.json: Benchmark index definitions and compositions
+# 
+# - economic_indicators/: Macroeconomic data
+#   - fed_rates.csv: Federal Reserve interest rates
+#   - inflation_data.csv: Consumer Price Index and inflation metrics
+#   - gdp_data.csv: GDP growth rates by country/region
+#   - unemployment_rates.csv: Unemployment statistics
+#   - yield_curves.csv: Treasury yield curve data
+#
+# - market_structure/: Market microstructure data
+#   - exchange_hours.json: Trading hours for different exchanges
+#   - tick_sizes.csv: Minimum tick sizes for various instruments
+#   - margin_requirements.csv: Margin requirements by instrument type
+#   - trading_costs.csv: Estimated trading costs and fees
+#
+# - esg_data/: Environmental, Social, and Governance data
+#   - esg_scores.csv: ESG scores from rating agencies (MSCI, Sustainalytics)
+#   - carbon_footprint.csv: Carbon intensity data for companies
+#   - sustainability_metrics.csv: Various sustainability indicators
+#
+# - quantum_hardware/: Quantum computing reference data
+#   - backend_specifications.json: Quantum hardware specifications
+#   - error_rates.csv: Historical error rates for quantum backends
+#   - calibration_data.json: Quantum device calibration parameters
+#   - gate_fidelities.csv: Gate fidelity measurements over time
+
+# Data sources and attribution:
+# - Bloomberg API
+# - Refinitiv (formerly Thomson Reuters)
+# - FRED (Federal Reserve Economic Data)
+# - World Bank Open Data
+# - MSCI ESG Research
+# - IBM Quantum Network
+# - Academic datasets and research papers
+
+# Usage guidelines:
+# - Always check data licenses and terms of use
+# - Maintain data provenance and source attribution
+# - Update external data periodically based on refresh schedules
+# - Validate external data quality before use in analysis
+# - Consider data governance and compliance requirements
+
+# File naming convention:
+# <source>_<data_type>_<frequency>_<date>.ext
+# Examples:
+# - bloomberg_sector_classifications_static_20241012.csv
+# - fred_interest_rates_daily_20241012.csv
+# - msci_esg_scores_monthly_20241001.csv

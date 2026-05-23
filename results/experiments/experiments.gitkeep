@@ -1,0 +1,77 @@
+# This file ensures the experiments results directory is tracked by Git
+# even when it's empty.
+
+# Experiment Results Directory Structure
+# This directory contains results from quantum finance experiments
+# and algorithm benchmarking studies.
+
+# Typical file structure:
+# experiments/
+# ├── benchmark_results_YYYYMMDD_HHMMSS.json      # Raw benchmark data
+# ├── benchmark_summary_YYYYMMDD_HHMMSS.csv       # Summary statistics
+# ├── quantum_comparison_YYYYMMDD_HHMMSS.json     # Algorithm comparisons
+# ├── portfolio_optimization_results/             # Portfolio optimization results
+# │   ├── classical_results.json
+# │   ├── quantum_results.json
+# │   └── performance_comparison.json
+# ├── var_calculation_results/                    # VaR calculation results
+# │   ├── monte_carlo_results.json
+# │   ├── quantum_monte_carlo_results.json
+# │   └── accuracy_comparison.json
+# ├── derivatives_pricing_results/                # Derivatives pricing results
+# │   ├── european_options.json
+# │   ├── asian_options.json
+# │   └── barrier_options.json
+# └── risk_management_results/                    # Risk management results
+#     ├── stress_test_results.json
+#     ├── scenario_analysis.json
+#     └── correlation_analysis.json
+
+# File Naming Convention:
+# [experiment_type]_[algorithm_name]_[timestamp].[extension]
+# Examples:
+# - benchmark_vqe_20241013_142530.json
+# - portfolio_optimization_qaoa_20241013_143015.json
+# - var_calculation_quantum_monte_carlo_20241013_143500.json
+
+# Data Retention Policy:
+# - Keep all experiment results for at least 90 days
+# - Archive results older than 1 year to external storage
+# - Maintain permanent backups of significant research findings
+# - Clean up temporary/intermediate results after 30 days
+
+# Result File Formats:
+# - JSON: Structured experiment data and metadata
+# - CSV: Tabular data for analysis and plotting
+# - Parquet: Large datasets with efficient compression
+# - HDF5: Multi-dimensional arrays and complex data structures
+# - PNG/PDF: Generated plots and visualizations
+
+# Metadata Standards:
+# Each experiment result should include:
+# - Timestamp of execution
+# - Algorithm configuration parameters
+# - Hardware/backend information
+# - Performance metrics
+# - Statistical significance tests
+# - Reproducibility information (seeds, versions)
+
+# Integration with Analysis Tools:
+# Results are designed to be compatible with:
+# - Jupyter notebooks for interactive analysis
+# - Python data analysis libraries (pandas, numpy, matplotlib)
+# - R statistical analysis environments
+# - Academic paper generation workflows
+# - Visualization dashboards
+
+# Security and Privacy:
+# - No sensitive financial data should be stored here
+# - Use synthetic or anonymized data for experiments
+# - Results may be shared in academic publications
+# - Follow institutional data governance policies
+
+# Backup and Archival:
+# - Automated daily backups to cloud storage
+# - Version control for important configuration files
+# - Long-term archival in institutional repositories
+# - Export capabilities for external collaboration

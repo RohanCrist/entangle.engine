@@ -1,0 +1,433 @@
+# Entangle Engine - Production Configuration
+# This file contains production-specific settings with security and performance optimizations
+
+# Inherit from default configuration
+extends: "default.yaml"
+
+# Environment Settings
+environment:
+  mode: "production"
+  debug: false
+  log_level: "WARNING"
+  hot_reload: false
+
+# Database Configuration (Production)
+database:
+  type: "postgresql"
+  host: "${DATABASE_HOST}"
+  port: 5432
+  name: "${DATABASE_NAME}"
+  username: "${DATABASE_USER}"
+  password: "${DATABASE_PASSWORD}"
+  connection_timeout: 60
+  pool_size: 20
+  max_overflow: 30
+  echo: false
+  
+  # Production database settings
+  ssl_mode: "require"
+  connection_pool_pre_ping: true
+  pool_recycle: 3600
+  
+  # Backup configuration
+  backup:
+    enabled: true
+    schedule: "0 2 * * *"  # Daily at 2 AM
+    retention_days: 90
+
+# Quantum Computing Configuration (Production)
+quantum:
+  default_backend: "ibm_quantum"
+  shots: 8192  # Higher shots for production accuracy
+  max_experiments: 10
+  circuit_depth_limit: 200
+  qubit_limit: 50
+  optimization_level: 3  # Maximum optimization
+  resilience_level: 2
+  
+  # Production quantum backends
+  preferred_backends:
+    - "ibm_brisbane"
+    - "ibm_kyoto"
+    - "ibm_osaka"
+  
+  # Fallback configuration
+  fallback_to_simulator: true
+  simulator_shots: 4096
+  
+  # Queue management
+  job_timeout: 3600  # 1 hour
+  max_concurrent_jobs: 5
+  retry_attempts: 3
+  retry_delay: 300  # 5 minutes
+
+# Classical Computing Configuration (Production)
+classical:
+  monte_carlo:
+    default_samples: 100000  # Higher accuracy for production
+    max_samples: 10000000
+    random_seed: null  # Use random seed in production
+  
+  optimization:
+    algorithm: "SLSQP"
+    max_iterations: 5000
+    tolerance: 1e-8  # Higher precision
+    
+  # Performance optimizations
+  parallel_processing: true
+  max_workers: 16
+  use_gpu: true  # If available
+
+# Financial Data Configuration (Production)
+financial:
+  data_sources:
+    - "bloomberg"
+    - "refinitiv"
+    - "alpha_vantage"
+    - "yahoo_finance"
+  
+  risk_metrics:
+    confidence_levels: [0.90, 0.95, 0.99, 0.995, 0.999]
+    time_horizons: [1, 5, 10, 22, 63, 252]  # Various time horizons
+  
+  portfolio:
+    max_assets: 1000
+    min_weight: 0.0001
+    max_weight: 0.5
+    rebalancing_frequency: "daily"
+  
+  # Data quality
+  data_validation:
+    enabled: true
+    outlier_detection: true
+    missing_data_threshold: 0.05
+  
+  # Real-time data
+  real_time:
+    enabled: true
+    update_frequency: 60  # seconds
+    buffer_size: 1000
+
+# Experiment Configuration (Production)
+experiments:
+  results_directory: "/data/results/experiments"
+  figures_directory: "/data/results/figures"
+  logs_directory: "/data/results/logs"
+  reports_directory: "/data/results/reports"
+  
+  parallel_execution: true
+  max_workers: 8
+  timeout: 7200  # 2 hours
+  
+  # Production experiment settings
+  statistical_rigor: "high"
+  multiple_runs: 10
+  cross_validation: true
+  
+  # Result archiving
+  archive_results: true
+  compression: "gzip"
+  retention_days: 365
+
+# API Configuration (Production)
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  reload: false
+  workers: 4
+  
+  cors_origins: ["${ALLOWED_ORIGINS}"]
+  max_request_size: "100MB"
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 1000
+    burst_limit: 100
+  
+  # SSL/TLS
+  ssl_keyfile: "${SSL_KEYFILE}"
+  ssl_certfile: "${SSL_CERTFILE}"
+  
+  # Load balancing
+  proxy_headers: true
+  forwarded_allow_ips: "*"
+
+# Security Configuration (Production)
+security:
+  secret_key: "${JWT_SECRET_KEY}"
+  algorithm: "RS256"  # More secure algorithm
+  access_token_expire_minutes: 15
+  refresh_token_expire_days: 30
+  
+  # Enhanced security
+  require_https: true
+  csrf_protection: true
+  xss_protection: true
+  content_type_nosniff: true
+  
+  encryption:
+    algorithm: "AES-256-GCM"
+    key_derivation: "PBKDF2"
+    iterations: 100000
+  
+  # API security
+  api_key_required: true
+  ip_whitelist: ["${ALLOWED_IPS}"]
+  
+  # Audit logging
+  audit_log: true
+  sensitive_data_masking: true
+
+# Logging Configuration (Production)
+logging:
+  version: 1
+  disable_existing_loggers: false
+  formatters:
+    production:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+      datefmt: "%Y-%m-%d %H:%M:%S"
+    json:
+      class: "pythonjsonlogger.jsonlogger.JsonFormatter"
+      format: "%(asctime)s %(name)s %(levelname)s %(message)s"
+  
+  handlers:
+    console:
+      class: "logging.StreamHandler"
+      level: "ERROR"  # Only errors to console in production
+      formatter: "production"
+      stream: "ext://sys.stdout"
+    
+    file:
+      class: "logging.handlers.TimedRotatingFileHandler"
+      level: "WARNING"
+      formatter: "json"
+      filename: "/var/log/entangle_engine/app.log"
+      when: "midnight"
+      interval: 1
+      backupCount: 30
+    
+    error_file:
+      class: "logging.handlers.TimedRotatingFileHandler"
+      level: "ERROR"
+      formatter: "json"
+      filename: "/var/log/entangle_engine/error.log"
+      when: "midnight"
+      interval: 1
+      backupCount: 90
+    
+    # External logging service
+    syslog:
+      class: "logging.handlers.SysLogHandler"
+      level: "INFO"
+      formatter: "json"
+      address: ["${SYSLOG_HOST}", 514]
+  
+  loggers:
+    entangle_engine:
+      level: "INFO"
+      handlers: ["file", "error_file", "syslog"]
+      propagate: false
+    
+    qiskit:
+      level: "ERROR"
+      handlers: ["error_file"]
+      propagate: false
+    
+    uvicorn:
+      level: "INFO"
+      handlers: ["file"]
+      propagate: false
+
+# Performance Configuration (Production)
+performance:
+  cache:
+    enabled: true
+    backend: "redis"
+    redis_url: "${REDIS_URL}"
+    default_timeout: 3600
+    max_entries: 10000
+  
+  optimization:
+    use_numba: true
+    parallel_processing: true
+    memory_limit: "16GB"
+    
+  # Connection pooling
+  connection_pool_size: 20
+  max_connections: 100
+  
+  # Resource limits
+  max_memory_usage: "32GB"
+  max_cpu_usage: 80  # percentage
+
+# Monitoring and Metrics (Production)
+monitoring:
+  enabled: true
+  metrics_collection: true
+  health_check_interval: 30
+  
+  # Metrics endpoints
+  prometheus:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+  
+  # Application monitoring
+  apm:
+    enabled: true
+    service_name: "entangle-engine"
+    environment: "production"
+    server_url: "${APM_SERVER_URL}"
+  
+  # Alerts
+  alerts:
+    email_notifications: true
+    slack_notifications: true
+    webhook_url: "${ALERT_WEBHOOK_URL}"
+    
+    # Alert thresholds
+    error_rate_threshold: 0.05
+    response_time_threshold: 5000  # milliseconds
+    queue_length_threshold: 100
+
+# Development Tools (Disabled in Production)
+development:
+  jupyter:
+    enabled: false
+  
+  testing:
+    parallel_tests: true
+    coverage_threshold: 90
+    test_data_size: "full"
+
+# Feature Flags (Production)
+features:
+  quantum_computing: true
+  classical_fallback: true
+  real_time_data: true
+  advanced_analytics: true
+  api_endpoints: true
+  web_interface: false  # Separate web service
+  
+  # Production-specific features
+  audit_trail: true
+  compliance_reporting: true
+  automated_backups: true
+
+# External Services (Production)
+external_services:
+  alpha_vantage:
+    api_key: "${ALPHA_VANTAGE_API_KEY}"
+    base_url: "https://www.alphavantage.co/query"
+    rate_limit: 60
+    timeout: 30
+  
+  bloomberg:
+    api_key: "${BLOOMBERG_API_KEY}"
+    server: "${BLOOMBERG_SERVER}"
+    timeout: 60
+  
+  refinitiv:
+    api_key: "${REFINITIV_API_KEY}"
+    base_url: "${REFINITIV_BASE_URL}"
+    timeout: 30
+  
+  ibm_quantum:
+    token: "${IBM_QUANTUM_TOKEN}"
+    hub: "${IBM_QUANTUM_HUB}"
+    group: "${IBM_QUANTUM_GROUP}"
+    project: "${IBM_QUANTUM_PROJECT}"
+
+# Data Storage Configuration (Production)
+data:
+  raw_data_path: "/data/raw"
+  processed_data_path: "/data/processed"
+  external_data_path: "/data/external"
+  interim_data_path: "/data/interim"
+  
+  file_formats:
+    default: "parquet"
+    supported: ["parquet", "hdf5", "avro"]
+  
+  retention:
+    raw_data_days: 2555  # 7 years
+    processed_data_days: 1095  # 3 years
+    cache_data_days: 30
+  
+  # Data archiving
+  archiving:
+    enabled: true
+    storage_class: "glacier"
+    archive_after_days: 365
+  
+  # Data encryption
+  encryption:
+    enabled: true
+    algorithm: "AES-256"
+    key_rotation_days: 90
+
+# Backup Configuration (Production)
+backup:
+  enabled: true
+  schedule: "0 1 * * *"  # Daily at 1 AM
+  retention_days: 90
+  storage_location: "${BACKUP_STORAGE_URL}"
+  compression: true
+  encryption: true
+  
+  # Backup verification
+  verify_backups: true
+  test_restore_frequency: "weekly"
+
+# Disaster Recovery
+disaster_recovery:
+  enabled: true
+  backup_regions: ["us-east-1", "eu-west-1"]
+  rpo: 3600  # Recovery Point Objective in seconds
+  rto: 1800  # Recovery Time Objective in seconds
+  
+  # Failover configuration
+  automatic_failover: true
+  health_check_failures: 3
+  failover_timeout: 300
+
+# Compliance
+compliance:
+  gdpr:
+    enabled: true
+    data_retention_days: 2555
+    anonymization: true
+  
+  sox:
+    enabled: true
+    audit_trail: true
+    data_integrity_checks: true
+  
+  pci_dss:
+    enabled: false  # Not handling payment data
+  
+  # Regulatory reporting
+  reporting:
+    enabled: true
+    frequency: "daily"
+    recipients: ["${COMPLIANCE_EMAIL}"]
+
+# Scalability
+scalability:
+  auto_scaling:
+    enabled: true
+    min_instances: 2
+    max_instances: 10
+    cpu_threshold: 70
+    memory_threshold: 80
+  
+  load_balancing:
+    enabled: true
+    algorithm: "round_robin"
+    health_check_path: "/health"
+    
+  # Database scaling
+  read_replicas: 2
+  connection_pooling: true

@@ -1,0 +1,396 @@
+# Quantum Backends Configuration
+# This file contains configuration for various quantum computing backends and simulators
+
+# IBM Quantum Configuration
+ibm_quantum:
+  # Authentication
+  token: "${IBM_QUANTUM_TOKEN}"
+  hub: "ibm-q"
+  group: "open"
+  project: "main"
+  
+  # Available backends (as of 2025)
+  backends:
+    # System One Backends
+    ibm_brisbane:
+      name: "ibm_brisbane"
+      qubits: 127
+      type: "superconducting"
+      topology: "heavy_hex"
+      basis_gates: ["id", "rz", "sx", "x", "cx", "reset"]
+      coupling_map: "heavy_hex_127"
+      max_shots: 100000
+      max_experiments: 300
+      
+      # Error rates (approximate)
+      error_rates:
+        single_qubit_gate: 0.0003
+        two_qubit_gate: 0.007
+        readout: 0.02
+        t1: 150e-6  # T1 relaxation time
+        t2: 120e-6  # T2 dephasing time
+      
+      # Operational parameters
+      queue_time_estimate: "medium"
+      availability: "24/7"
+      priority: "high"
+    
+    ibm_kyoto:
+      name: "ibm_kyoto"
+      qubits: 127
+      type: "superconducting"
+      topology: "heavy_hex"
+      basis_gates: ["id", "rz", "sx", "x", "cx", "reset"]
+      coupling_map: "heavy_hex_127"
+      max_shots: 100000
+      max_experiments: 300
+      
+      error_rates:
+        single_qubit_gate: 0.0004
+        two_qubit_gate: 0.008
+        readout: 0.025
+        t1: 140e-6
+        t2: 110e-6
+      
+      queue_time_estimate: "medium"
+      availability: "24/7"
+      priority: "high"
+    
+    ibm_osaka:
+      name: "ibm_osaka"
+      qubits: 127
+      type: "superconducting"
+      topology: "heavy_hex"
+      basis_gates: ["id", "rz", "sx", "x", "cx", "reset"]
+      coupling_map: "heavy_hex_127"
+      max_shots: 100000
+      max_experiments: 300
+      
+      error_rates:
+        single_qubit_gate: 0.0005
+        two_qubit_gate: 0.009
+        readout: 0.03
+        t1: 130e-6
+        t2: 100e-6
+      
+      queue_time_estimate: "high"
+      availability: "24/7"
+      priority: "medium"
+    
+    # Smaller systems for testing
+    ibm_sherbrooke:
+      name: "ibm_sherbrooke"
+      qubits: 127
+      type: "superconducting"
+      topology: "heavy_hex"
+      basis_gates: ["id", "rz", "sx", "x", "cx", "reset"]
+      max_shots: 100000
+      max_experiments: 300
+      
+      error_rates:
+        single_qubit_gate: 0.0006
+        two_qubit_gate: 0.01
+        readout: 0.035
+        t1: 120e-6
+        t2: 90e-6
+      
+      queue_time_estimate: "low"
+      availability: "24/7"
+      priority: "medium"
+
+# IBM Simulators Configuration
+ibm_simulators:
+  qasm_simulator:
+    name: "qasm_simulator"
+    type: "local_simulator"
+    qubits: 32
+    max_shots: 1000000
+    max_experiments: 1000
+    memory: true
+    noise_model: null
+    
+    # Performance settings
+    method: "automatic"
+    device: "CPU"
+    precision: "double"
+    optimization_level: 2
+    
+    # Parallel processing
+    max_parallel_threads: 8
+    max_parallel_experiments: 4
+    max_memory: "8GB"
+  
+  statevector_simulator:
+    name: "statevector_simulator"
+    type: "local_simulator"
+    qubits: 20  # Limited by memory
+    max_shots: 1
+    memory: false
+    
+    method: "statevector"
+    device: "CPU"
+    precision: "double"
+    max_memory: "16GB"
+  
+  unitary_simulator:
+    name: "unitary_simulator"
+    type: "local_simulator"
+    qubits: 16  # Very memory intensive
+    max_shots: 1
+    memory: false
+    
+    method: "unitary"
+    device: "CPU"
+    precision: "double"
+    max_memory: "32GB"
+  
+  # Noisy simulators
+  fake_backend_simulator:
+    name: "fake_backend_simulator"
+    type: "local_simulator"
+    qubits: 127
+    max_shots: 100000
+    
+    # Noise model based on real hardware
+    noise_model: "ibm_brisbane"
+    calibration_data: "latest"
+    include_thermal_relaxation: true
+    include_gate_errors: true
+    include_readout_errors: true
+
+# Google Quantum AI Configuration (if available)
+google_quantum:
+  # Note: This would require separate authentication and setup
+  enabled: false
+  
+  backends:
+    sycamore:
+      name: "sycamore"
+      qubits: 70
+      type: "superconducting"
+      topology: "2d_grid"
+      
+      error_rates:
+        single_qubit_gate: 0.0015
+        two_qubit_gate: 0.006
+        readout: 0.04
+  
+  simulators:
+    cirq_simulator:
+      name: "cirq_simulator"
+      qubits: 20
+      max_shots: 1000000
+
+# IonQ Configuration (if available)
+ionq:
+  enabled: false
+  api_key: "${IONQ_API_KEY}"
+  
+  backends:
+    ionq_qpu:
+      name: "ionq_qpu"
+      qubits: 32
+      type: "trapped_ion"
+      topology: "all_to_all"
+      
+      error_rates:
+        single_qubit_gate: 0.0001
+        two_qubit_gate: 0.005
+        readout: 0.01
+  
+  simulators:
+    ionq_simulator:
+      name: "ionq_simulator"
+      qubits: 29
+      max_shots: 10000
+
+# Rigetti Configuration (if available)
+rigetti:
+  enabled: false
+  api_key: "${RIGETTI_API_KEY}"
+  
+  backends:
+    aspen_m_3:
+      name: "Aspen-M-3"
+      qubits: 80
+      type: "superconducting"
+      topology: "octagonal"
+
+# AWS Braket Configuration (if available)
+aws_braket:
+  enabled: false
+  aws_access_key: "${AWS_ACCESS_KEY}"
+  aws_secret_key: "${AWS_SECRET_KEY}"
+  region: "us-east-1"
+  
+  backends:
+    # IonQ on Braket
+    ionq_braket:
+      name: "arn:aws:braket:us-east-1::device/qpu/ionq/Aria-1"
+      qubits: 25
+      type: "trapped_ion"
+    
+    # Rigetti on Braket
+    rigetti_braket:
+      name: "arn:aws:braket:us-west-1::device/qpu/rigetti/Aspen-M-3"
+      qubits: 80
+      type: "superconducting"
+
+# Backend Selection Strategy
+backend_selection:
+  # Default backend selection order
+  preference_order:
+    - "qasm_simulator"  # Default for development
+    - "ibm_brisbane"    # Best IBM hardware
+    - "ibm_kyoto"       # Backup IBM hardware
+    - "ibm_osaka"       # Second backup
+  
+  # Selection criteria
+  selection_criteria:
+    queue_time_weight: 0.3
+    error_rate_weight: 0.4
+    availability_weight: 0.2
+    qubit_count_weight: 0.1
+  
+  # Automatic backend selection
+  auto_selection:
+    enabled: true
+    consider_queue_time: true
+    max_queue_time: 3600  # seconds
+    fallback_to_simulator: true
+    retry_on_failure: true
+    max_retries: 3
+
+# Circuit Compilation Settings
+compilation:
+  # Optimization levels
+  optimization_levels:
+    0: "no_optimization"
+    1: "light_optimization"
+    2: "medium_optimization"
+    3: "heavy_optimization"
+  
+  # Default settings by backend type
+  backend_defaults:
+    simulator:
+      optimization_level: 0
+      shots: 1024
+      memory: true
+    
+    real_hardware:
+      optimization_level: 3
+      shots: 8192
+      memory: false
+      initial_layout: "dense"
+      routing_method: "sabre"
+      translation_method: "translator"
+      scheduling_method: "alap"
+  
+  # Transpilation options
+  transpilation:
+    basis_gates: null  # Use backend's native gates
+    coupling_map: null  # Use backend's coupling map
+    backend_properties: null  # Use latest calibration
+    seed_transpiler: 42  # For reproducibility
+
+# Error Mitigation Configuration
+error_mitigation:
+  # Zero Noise Extrapolation (ZNE)
+  zne:
+    enabled: true
+    noise_factors: [1, 3, 5]
+    extrapolation_method: "exponential"
+  
+  # Readout Error Mitigation
+  readout_mitigation:
+    enabled: true
+    calibration_shots: 8192
+    refresh_period: 3600  # seconds
+  
+  # Dynamical Decoupling
+  dynamical_decoupling:
+    enabled: false  # Experimental
+    dd_sequence: "XY4"
+    dd_spacing: "uniform"
+
+# Quantum Job Management
+job_management:
+  # Job submission settings
+  submission:
+    max_concurrent_jobs: 5
+    job_timeout: 7200  # 2 hours
+    retry_on_failure: true
+    max_retries: 3
+    retry_delay: 300  # 5 minutes
+  
+  # Job monitoring
+  monitoring:
+    check_interval: 30  # seconds
+    log_job_status: true
+    notify_on_completion: false
+  
+  # Result handling
+  results:
+    cache_results: true
+    cache_duration: 86400  # 24 hours
+    auto_download: true
+    cleanup_old_jobs: true
+    cleanup_after_days: 7
+
+# Development and Testing Settings
+development:
+  # Mock backends for testing
+  mock_backends:
+    enabled: true
+    simulate_queue_times: true
+    simulate_errors: false
+    default_shots: 1024
+  
+  # Testing configuration
+  test_backends:
+    - "qasm_simulator"
+    - "statevector_simulator"
+  
+  # Performance testing
+  benchmark_backends:
+    - "qasm_simulator"
+    - "ibm_brisbane"  # If available
+
+# Monitoring and Logging
+monitoring:
+  # Backend status monitoring
+  backend_monitoring:
+    enabled: true
+    check_interval: 300  # 5 minutes
+    alert_on_downtime: true
+  
+  # Performance monitoring
+  performance_monitoring:
+    enabled: true
+    track_queue_times: true
+    track_execution_times: true
+    track_error_rates: true
+  
+  # Logging
+  logging:
+    log_backend_selection: true
+    log_job_submissions: true
+    log_errors: true
+    log_performance_metrics: true
+
+# Cost Management (for paid services)
+cost_management:
+  # Budget limits
+  monthly_budget: 1000  # USD
+  daily_budget: 50      # USD
+  
+  # Cost tracking
+  track_costs: true
+  alert_thresholds:
+    - 50  # 50% of budget
+    - 80  # 80% of budget
+    - 95  # 95% of budget
+  
+  # Cost optimization
+  prefer_simulators: false
+  use_free_tier_first: true

@@ -1,0 +1,75 @@
+# This file ensures the interim data directory is tracked by Git
+# even when it's empty.
+
+# Interim data directory
+# This directory contains intermediate data files created during the 
+# data processing pipeline - data that is between raw and fully processed.
+
+# Directory structure and file types:
+# - validation/: Data validation results and quality checks
+#   - data_quality_reports.json: Automated data quality assessment results
+#   - outlier_detection.csv: Identified outliers and anomalies
+#   - missing_data_analysis.csv: Analysis of missing data patterns
+#   - consistency_checks.json: Cross-dataset consistency validation results
+#
+# - transformation/: Intermediate transformation steps
+#   - price_adjustments.csv: Price data with corporate action adjustments
+#   - currency_converted.csv: Multi-currency data converted to base currency
+#   - time_aligned.csv: Time series data aligned to common timestamps
+#   - resampled_data.parquet: Data resampled to different frequencies
+#
+# - feature_engineering/: Intermediate feature calculations
+#   - technical_indicators.csv: Moving averages, RSI, MACD, etc.
+#   - volatility_measures.csv: Various volatility calculations (GARCH, etc.)
+#   - correlation_analysis.csv: Rolling correlation calculations
+#   - factor_exposures.csv: Factor model exposure calculations
+#
+# - aggregation/: Aggregated data at various levels
+#   - sector_aggregates.csv: Data aggregated by sector
+#   - portfolio_level.csv: Portfolio-level aggregated metrics
+#   - time_period_summary.csv: Data summarized by time periods
+#   - cross_sectional.csv: Cross-sectional analysis results
+#
+# - model_preparation/: Data prepared for specific models
+#   - train_test_splits/: Training and testing data splits
+#   - normalized_features.csv: Normalized and standardized features
+#   - encoded_categoricals.csv: Encoded categorical variables
+#   - balanced_datasets.csv: Balanced datasets for classification
+#
+# - cache/: Temporary cached calculations
+#   - covariance_matrices_*.pkl: Cached covariance matrix calculations
+#   - optimization_intermediates_*.pkl: Intermediate optimization results
+#   - monte_carlo_samples_*.npy: Cached Monte Carlo sample arrays
+#   - quantum_circuit_cache/: Cached quantum circuit compilations
+
+# Processing workflow:
+# Raw data -> Validation -> Transformation -> Feature engineering -> 
+# Aggregation -> Model preparation -> Processed data
+
+# Temporary data lifecycle:
+# - Validation results: Keep for audit trail (30 days)
+# - Transformation intermediates: Keep until final processing (7 days)
+# - Feature engineering: Keep for reproducibility (14 days)
+# - Cache files: Keep for performance optimization (3 days)
+# - Model preparation: Keep until model training complete (14 days)
+
+# Data management guidelines:
+# - Use consistent naming conventions with timestamps
+# - Implement automated cleanup of old interim files
+# - Log all transformation steps for reproducibility
+# - Validate data integrity at each step
+# - Use compression for large intermediate files
+# - Consider using database for frequently accessed interim data
+
+# File naming convention:
+# <step>_<data_type>_<timestamp>_<version>.ext
+# Examples:
+# - validation_stock_prices_20241012_143022_v1.json
+# - transform_portfolio_weights_20241012_145533_v2.csv
+# - cache_covariance_matrix_20241012_150000.pkl
+
+# Automated cleanup configuration:
+# - Run cleanup script daily at 2 AM
+# - Remove files older than retention period
+# - Archive important interim results before deletion
+# - Log cleanup activities for audit purposes

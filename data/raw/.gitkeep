@@ -1,0 +1,15 @@
+# This file ensures the raw data directory is tracked by Git
+# even when it's empty. Git doesn't track empty directories,
+# so .gitkeep files are a convention to maintain directory structure.
+
+# Raw data directory
+# This directory contains unprocessed data files directly from external sources
+# Examples: CSV files from market data providers, JSON from APIs, etc.
+
+# Directory structure:
+# - sample_stocks.csv: Sample stock price data for testing and development
+# - market_indices.csv: Market index data including S&P 500, NASDAQ, etc.
+# - <future data files>: Additional raw data files as needed
+
+# Note: Large data files should be compressed and may be stored externally
+# Consider using Git LFS for files larger than 100MB

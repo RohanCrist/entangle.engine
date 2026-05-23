@@ -1,0 +1,521 @@
+# Portfolio Optimization Experiment Configuration
+# Configuration for comparing quantum and classical portfolio optimization methods
+
+experiment:
+  name: "Portfolio Optimization Benchmarking Experiment"
+  description: "Comprehensive comparison of quantum vs classical portfolio optimization algorithms"
+  version: "1.0.0"
+  author: "Quantum Finance Team"
+  date: "2025-10-12"
+
+# Experiment Metadata
+metadata:
+  experiment_id: "portfolio_opt_001"
+  category: "portfolio_management"
+  tags: ["portfolio", "optimization", "quantum", "vqe", "qaoa", "markowitz"]
+  priority: "high"
+  expected_duration: "4-8 hours"
+
+# Portfolio Universe Configuration
+portfolio_universe:
+  # Asset selection
+  assets:
+    # Large cap stocks
+    large_cap: ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "META", "NVDA", "BRK.B", "UNH", "JNJ"]
+    
+    # Technology sector
+    technology: ["AAPL", "MSFT", "GOOGL", "META", "NVDA", "CRM", "ADBE", "INTC", "CSCO", "ORCL"]
+    
+    # Healthcare sector  
+    healthcare: ["JNJ", "UNH", "PFE", "ABBV", "TMO", "ABT", "MRK", "DHR", "BMY", "AMGN"]
+    
+    # Financial sector
+    financials: ["JPM", "BAC", "WFC", "GS", "MS", "C", "AXP", "BLK", "SCHW", "USB"]
+    
+    # Mixed portfolio (default)
+    mixed: ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "JPM", "JNJ", "PG", "HD", "DIS",
+            "NVDA", "META", "UNH", "V", "PFE", "KO", "INTC", "VZ", "T", "WMT"]
+  
+  # Portfolio sizes to test
+  portfolio_sizes: [5, 10, 15, 20, 30]
+  
+  # Asset selection strategy
+  selection_strategy: "mixed"  # or "large_cap", "technology", etc.
+  
+  # Portfolio constraints
+  constraints:
+    # Weight constraints
+    min_weight: 0.01     # Minimum 1% allocation
+    max_weight: 0.40     # Maximum 40% allocation
+    
+    # Sector constraints
+    max_sector_weight: 0.30  # Maximum 30% in any sector
+    
+    # Cardinality constraints
+    min_assets: 5        # Minimum number of assets
+    max_assets: 50       # Maximum number of assets
+    
+    # Turnover constraints
+    max_turnover: 0.20   # Maximum 20% turnover per rebalancing
+
+# Market Data Configuration
+market_data:
+  # Data sources
+  primary_source: "yahoo_finance"
+  backup_sources: ["alpha_vantage", "quandl"]
+  
+  # Time periods
+  historical_period:
+    start_date: "2020-01-01"
+    end_date: "2024-10-01"
+    frequency: "daily"
+  
+  # Out-of-sample testing
+  test_period:
+    start_date: "2024-10-01"
+    end_date: "2024-12-31"
+    frequency: "daily"
+  
+  # Data processing
+  returns_calculation: "log_returns"
+  outlier_treatment: "winsorize"
+  missing_data_handling: "forward_fill"
+  
+  # Market regimes for testing
+  market_regimes:
+    - name: "bull_market"
+      description: "Bull market conditions (2021)"
+      start_date: "2021-01-01"
+      end_date: "2021-12-31"
+      expected_return_multiplier: 1.2
+      volatility_multiplier: 0.8
+    
+    - name: "bear_market"
+      description: "Bear market conditions (2022)"
+      start_date: "2022-01-01"
+      end_date: "2022-12-31"
+      expected_return_multiplier: 0.6
+      volatility_multiplier: 1.5
+    
+    - name: "volatile_market"
+      description: "High volatility period (COVID-19)"
+      start_date: "2020-03-01"
+      end_date: "2020-06-30"
+      expected_return_multiplier: 0.4
+      volatility_multiplier: 2.5
+    
+    - name: "recovery_market"
+      description: "Market recovery (2023)"
+      start_date: "2023-01-01"
+      end_date: "2023-12-31"
+      expected_return_multiplier: 1.1
+      volatility_multiplier: 1.1
+
+# Optimization Algorithms Configuration
+optimization_algorithms:
+  # Classical methods
+  classical:
+    mean_variance:
+      name: "Classical Mean-Variance"
+      method: "quadratic_programming"
+      solver: "ECOS"
+      max_iterations: 1000
+      tolerance: 1e-8
+      
+      # Risk aversion parameters to test
+      risk_aversion_levels: [0.5, 1.0, 2.0, 5.0, 10.0]
+    
+    genetic_algorithm:
+      name: "Genetic Algorithm"
+      population_size: 100
+      generations: 200
+      mutation_rate: 0.1
+      crossover_rate: 0.8
+      selection_method: "tournament"
+      tournament_size: 3
+      elite_size: 10
+    
+    particle_swarm:
+      name: "Particle Swarm Optimization"
+      swarm_size: 50
+      max_iterations: 300
+      inertia_weight: 0.9
+      cognitive_parameter: 2.0
+      social_parameter: 2.0
+    
+    black_litterman:
+      name: "Black-Litterman"
+      tau: 0.025
+      confidence_levels: [0.25, 0.50, 0.75]
+      view_uncertainty: 0.1
+
+  # Quantum methods
+  quantum:
+    vqe_portfolio:
+      name: "VQE Portfolio Optimization"
+      ansatz: "RealAmplitudes"
+      ansatz_depth: 3
+      optimizer: "SPSA"
+      max_iterations: 300
+      shots: 8192
+      
+      # VQE-specific parameters
+      initial_parameters: "random"
+      parameter_bounds: [-3.14159, 3.14159]
+      convergence_tolerance: 1e-6
+    
+    qaoa_portfolio:
+      name: "QAOA Portfolio Optimization"
+      p_layers: 3
+      mixer_strategy: "X_mixer"
+      optimizer: "COBYLA"
+      max_iterations: 200
+      shots: 4096
+      
+      # QAOA-specific parameters
+      initialization: "uniform_random"
+      constraint_penalty: 1000.0
+      classical_preprocessing: true
+    
+    quantum_annealing:
+      name: "Quantum Annealing"
+      annealing_time: 20  # microseconds
+      num_reads: 1000
+      chain_strength: "auto"
+      
+      # D-Wave parameters (if available)
+      solver: "Advantage_system4.1"
+      embedding_method: "auto"
+
+# Quantum Computing Configuration
+quantum_config:
+  # Backend selection
+  preferred_backends: 
+    - "qasm_simulator"
+    - "ibm_brisbane"
+    - "ibm_kyoto"
+  
+  # Quantum circuit parameters
+  max_qubits: 20
+  circuit_depth_limit: 100
+  optimization_level: 3
+  
+  # Error mitigation
+  error_mitigation:
+    enabled: true
+    methods: ["zne", "pec"]
+    zne_noise_factors: [1, 3, 5]
+    extrapolation_method: "exponential"
+  
+  # Noise modeling
+  noise_model:
+    enabled: false  # Enable for realistic simulation
+    error_rates:
+      single_qubit: 0.001
+      two_qubit: 0.01
+      readout: 0.02
+
+# Performance Metrics Configuration
+performance_metrics:
+  # Return metrics
+  return_metrics:
+    - "annualized_return"
+    - "cumulative_return"
+    - "excess_return"
+    - "geometric_mean_return"
+  
+  # Risk metrics
+  risk_metrics:
+    - "annualized_volatility"
+    - "value_at_risk_95"
+    - "value_at_risk_99"
+    - "conditional_var"
+    - "maximum_drawdown"
+    - "downside_deviation"
+  
+  # Risk-adjusted metrics
+  risk_adjusted_metrics:
+    - "sharpe_ratio"
+    - "sortino_ratio"
+    - "calmar_ratio"
+    - "information_ratio"
+    - "treynor_ratio"
+  
+  # Portfolio characteristics
+  portfolio_metrics:
+    - "effective_number_assets"
+    - "concentration_ratio"
+    - "turnover_rate"
+    - "tracking_error"
+    - "beta"
+    - "correlation_with_benchmark"
+
+# Benchmark Configuration
+benchmarks:
+  # Market benchmarks
+  market_benchmarks:
+    - symbol: "SPY"
+      name: "S&P 500 ETF"
+      weight: 1.0
+    
+    - symbol: "^GSPC"
+      name: "S&P 500 Index"
+      weight: 1.0
+  
+  # Portfolio benchmarks
+  portfolio_benchmarks:
+    equal_weight:
+      name: "Equal Weight Portfolio"
+      strategy: "1/N"
+    
+    market_cap_weight:
+      name: "Market Cap Weighted"
+      strategy: "market_cap"
+    
+    minimum_variance:
+      name: "Minimum Variance Portfolio"
+      strategy: "min_variance"
+
+# Experimental Design
+experimental_design:
+  # Test scenarios
+  test_scenarios:
+    - name: "small_portfolio_bull"
+      portfolio_size: 10
+      market_regime: "bull_market"
+      risk_aversion: 1.0
+      
+    - name: "medium_portfolio_bear"
+      portfolio_size: 20
+      market_regime: "bear_market"
+      risk_aversion: 2.0
+      
+    - name: "large_portfolio_volatile"
+      portfolio_size: 30
+      market_regime: "volatile_market"
+      risk_aversion: 5.0
+  
+  # Cross-validation
+  cross_validation:
+    method: "time_series_split"
+    n_splits: 5
+    test_size: 0.2
+    gap: 22  # days between train and test
+  
+  # Rebalancing strategy
+  rebalancing:
+    frequency: "monthly"  # daily, weekly, monthly, quarterly
+    lookback_window: 252  # trading days
+    minimum_rebalance_threshold: 0.05
+  
+  # Statistical testing
+  statistical_tests:
+    significance_level: 0.05
+    multiple_comparison_correction: "bonferroni"
+    bootstrap_samples: 1000
+    
+    tests_to_perform:
+      - "diebold_mariano"  # Forecast accuracy
+      - "hansen_lunde"     # Superior predictive ability
+      - "white_reality_check"  # Multiple model comparison
+
+# Execution Configuration
+execution:
+  # Parallel processing
+  parallel_execution: true
+  max_workers: 6
+  batch_size: 5
+  
+  # Resource management
+  memory_limit: "16GB"
+  timeout_per_optimization: "1 hour"
+  max_total_runtime: "8 hours"
+  
+  # Checkpointing
+  save_checkpoints: true
+  checkpoint_frequency: "every_scenario"
+  resume_from_checkpoint: true
+  
+  # Progress tracking
+  progress_tracking:
+    enabled: true
+    log_frequency: "every_optimization"
+    real_time_dashboard: false
+
+# Output Configuration
+output:
+  # Directory structure
+  base_directory: "results/experiments/portfolio_optimization"
+  
+  subdirectories:
+    portfolios: "portfolios"
+    performance: "performance" 
+    comparisons: "comparisons"
+    plots: "plots"
+    reports: "reports"
+  
+  # File formats
+  data_format: "parquet"
+  plot_format: "png"
+  report_format: "html"
+  
+  # Compression
+  compress_results: true
+  compression_method: "gzip"
+
+# Visualization Configuration
+visualization:
+  # Plot types
+  plot_types:
+    - "efficient_frontier"
+    - "portfolio_weights_comparison"
+    - "cumulative_returns"
+    - "rolling_sharpe_ratio"
+    - "drawdown_analysis"
+    - "risk_return_scatter"
+    - "correlation_heatmap"
+    - "performance_attribution"
+  
+  # Styling
+  plot_style:
+    theme: "professional"
+    color_palette: "quantum_finance"
+    figure_size: [14, 10]
+    dpi: 300
+    font_size: 12
+  
+  # Interactive plots
+  interactive_plots:
+    enabled: true
+    backend: "plotly"
+    save_html: true
+
+# Reporting Configuration
+reporting:
+  # Report sections
+  report_sections:
+    - "executive_summary"
+    - "methodology_overview"
+    - "data_description"
+    - "optimization_results"
+    - "performance_comparison"
+    - "risk_analysis"
+    - "statistical_validation"
+    - "quantum_advantage_analysis"
+    - "conclusions_recommendations"
+    - "technical_appendix"
+  
+  # Report customization
+  include_code: false
+  include_raw_data: false
+  executive_summary_length: 500  # words
+  
+  # External report generation
+  latex_report: false
+  pdf_generation: true
+
+# Quality Control
+quality_control:
+  # Data validation
+  data_validation:
+    check_missing_values: true
+    check_outliers: true  
+    check_data_consistency: true
+    min_history_days: 252
+  
+  # Result validation
+  result_validation:
+    check_weight_constraints: true
+    check_portfolio_feasibility: true
+    validate_performance_metrics: true
+    cross_check_calculations: true
+  
+  # Reproducibility
+  reproducibility:
+    set_random_seeds: true
+    save_environment_info: true
+    version_control_integration: true
+
+# Monitoring and Alerts
+monitoring:
+  # Performance monitoring
+  monitor_execution: true
+  log_resource_usage: true
+  track_convergence: true
+  
+  # Alerts
+  email_alerts: true
+  alert_recipients: ["portfolio_team@company.com"]
+  
+  alert_conditions:
+    - "optimization_failure"
+    - "performance_degradation"
+    - "memory_limit_exceeded"
+    - "timeout_reached"
+
+# Integration Settings
+integration:
+  # Database integration
+  save_to_database: true
+  database_tables:
+    - "portfolio_optimizations"
+    - "performance_metrics" 
+    - "benchmark_comparisons"
+  
+  # API integration
+  api_endpoints:
+    enabled: true
+    post_results_endpoint: "/api/experiments/portfolio_results"
+    
+  # External systems
+  risk_management_system:
+    enabled: false
+    endpoint: "https://risk.company.com/api/validate"
+
+# Advanced Features
+advanced_features:
+  # Regime-aware optimization
+  regime_detection:
+    enabled: true
+    method: "markov_switching"
+    lookback_window: 63
+  
+  # Transaction cost modeling
+  transaction_costs:
+    enabled: true
+    fixed_cost: 0.0001  # 1 basis point
+    variable_cost: 0.001  # 10 basis points
+    market_impact: true
+  
+  # ESG constraints
+  esg_integration:
+    enabled: false
+    esg_scores_source: "msci"
+    min_esg_score: 7.0
+    max_carbon_intensity: 100.0
+  
+  # Factor modeling
+  factor_models:
+    enabled: true
+    models: ["fama_french_3", "fama_french_5", "capm"]
+    factor_data_source: "kenneth_french"
+
+# Research Extensions
+research_extensions:
+  # Sensitivity analysis
+  sensitivity_analysis:
+    enabled: true
+    parameters_to_test: ["risk_aversion", "lookback_window", "rebalancing_frequency"]
+    perturbation_range: 0.2  # ±20%
+  
+  # Robustness testing
+  robustness_testing:
+    enabled: true
+    stress_scenarios: 10
+    monte_carlo_scenarios: 1000
+  
+  # Quantum advantage analysis
+  quantum_advantage:
+    enabled: true
+    classical_baseline: "mean_variance"
+    advantage_metrics: ["sharpe_ratio", "execution_time", "convergence_rate"]
